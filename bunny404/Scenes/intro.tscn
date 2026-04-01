@@ -1,0 +1,49 @@
+[gd_scene load_steps=13 format=3 uid="uid://dhph816t5oh7o"]
+
+[ext_resource type="Script" uid="uid://1npej8ijvala" path="res://Scenes/intro.gd" id="1_pgam6"]
+[ext_resource type="Texture2D" uid="uid://cnmuk305grrpk" path="res://Assets/IntroClips/Screenshot 2026-03-30 214053.png" id="2_itfcf"]
+[ext_resource type="Texture2D" uid="uid://b6y0tli86k5y6" path="res://Assets/IntroClips/Screenshot 2026-03-30 211022.png" id="3_g8dlr"]
+[ext_resource type="Texture2D" uid="uid://cfggi2r18ccxl" path="res://Assets/IntroClips/Screenshot 2026-03-30 211553.png" id="4_33jql"]
+[ext_resource type="Texture2D" uid="uid://b8s6t8w0yd7" path="res://Assets/IntroClips/Screenshot 2026-03-30 212109.png" id="5_iab25"]
+[ext_resource type="Texture2D" uid="uid://cew5624w58ell" path="res://Assets/IntroClips/Screenshot 2026-03-30 212239.png" id="6_b6uv1"]
+[ext_resource type="Texture2D" uid="uid://b8luqnq7dh2pk" path="res://Assets/IntroClips/Screenshot 2026-03-30 212441.png" id="7_et3xt"]
+[ext_resource type="Texture2D" uid="uid://cfehmg71imf6m" path="res://Assets/IntroClips/Screenshot 2026-03-30 212623.png" id="8_jfi4t"]
+[ext_resource type="Texture2D" uid="uid://hdqo8vf06qy4" path="res://Assets/IntroClips/Screenshot 2026-03-30 212840.png" id="9_odey0"]
+[ext_resource type="Texture2D" uid="uid://jfjblroh2bc3" path="res://Assets/IntroClips/Screenshot 2026-03-30 213116.png" id="10_yny27"]
+[ext_resource type="Texture2D" uid="uid://bckw170qbte7c" path="res://Assets/Backgrounds/Screenshot 2026-03-30 213158.png" id="11_3pufg"]
+[ext_resource type="Texture2D" uid="uid://dgqkc702kgsj1" path="res://Assets/IntroClips/Screenshot 2026-03-30 213721.png" id="12_kddu7"]
+
+[node name="Intro" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_pgam6")
+slides = Array[Texture2D]([ExtResource("2_itfcf"), ExtResource("3_g8dlr"), ExtResource("4_33jql"), ExtResource("5_iab25"), ExtResource("6_b6uv1"), ExtResource("7_et3xt"), ExtResource("8_jfi4t"), ExtResource("9_odey0"), ExtResource("10_yny27"), ExtResource("11_3pufg"), ExtResource("12_kddu7")])
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="StartButton" type="Button" parent="."]
+layout_mode = 0
+offset_left = 310.0
+offset_top = 190.0
+offset_right = 406.0
+offset_bottom = 221.0
+theme_override_colors/font_hover_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/icon_hover_color = Color(0, 1, 0, 1)
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+theme_override_font_sizes/font_size = 23
+text = "Start"
+
+[connection signal="pressed" from="StartButton" to="." method="_on_start_button_pressed"]

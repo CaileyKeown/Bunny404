@@ -1,0 +1,42 @@
+[gd_scene load_steps=3 format=3 uid="uid://23orodrc0x2n"]
+
+[ext_resource type="Script" uid="uid://bnx44ocn8a5kh" path="res://Scenes/game_over.gd" id="1_8fo1c"]
+[ext_resource type="Texture2D" uid="uid://b8luqnq7dh2pk" path="res://Assets/IntroClips/Screenshot 2026-03-30 212441.png" id="2_ek8ke"]
+
+[node name="GameOver" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_8fo1c")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = -10.0
+offset_top = -2.0
+offset_right = 2028.0
+offset_bottom = 956.0
+texture = ExtResource("2_ek8ke")
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = -1
+offset_left = 566.0
+offset_top = 254.0
+offset_right = 729.0
+offset_bottom = 318.0
+theme_override_colors/font_color = Color(0, 1, 0, 1)
+theme_override_font_sizes/font_size = 20
+text = "      Try Again"
+alignment = 0
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 0
+offset_left = 246.0
+offset_top = 62.0
+offset_right = 1078.0
+offset_bottom = 188.0
+theme_override_font_sizes/font_size = 40
+text = "Boop is still stuck in the computer!"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

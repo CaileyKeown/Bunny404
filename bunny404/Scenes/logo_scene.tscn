@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3 uid="uid://bndmkclsxccw6"]
+
+[ext_resource type="Script" uid="uid://bqe5da48uhl4d" path="res://Scenes/logo_scene.gd" id="1_8rd7n"]
+[ext_resource type="Texture2D" uid="uid://cnmuk305grrpk" path="res://Assets/IntroClips/Screenshot 2026-03-30 214053.png" id="2_kjqis"]
+
+[node name="LogoScene" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_8rd7n")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = -10.0
+offset_top = -2.0
+offset_right = 1142.0
+offset_bottom = 636.0
+texture = ExtResource("2_kjqis")
+expand_mode = 1
+stretch_mode = 3

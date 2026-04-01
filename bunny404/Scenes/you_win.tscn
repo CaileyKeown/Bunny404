@@ -1,0 +1,27 @@
+[gd_scene load_steps=3 format=3 uid="uid://b7htro6bncq7m"]
+
+[ext_resource type="Script" uid="uid://b1lrghuq6bodg" path="res://Scenes/you_win.gd" id="1_ynpw4"]
+[ext_resource type="Texture2D" uid="uid://bcc0cpwnprghm" path="res://Assets/IntroClips/Screenshot 2026-03-30 211829.png" id="2_vmhid"]
+
+[node name="YouWin" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+script = ExtResource("1_ynpw4")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("2_vmhid")
+
+[node name="Button" type="Button" parent="."]
+layout_mode = 0
+offset_left = 758.0
+offset_top = 190.0
+offset_right = 876.0
+offset_bottom = 252.0
+text = "Play Again"
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

@@ -1,0 +1,93 @@
+[gd_scene load_steps=13 format=3 uid="uid://df3jaqxhbviiq"]
+
+[ext_resource type="Script" uid="uid://b3gv32crxtjoi" path="res://Scenes/enemy.gd" id="1_qi2p4"]
+[ext_resource type="Texture2D" uid="uid://3uu4l7u5ifkl" path="res://Assets/Sprites/enemy_hurt.png" id="2_iifgy"]
+[ext_resource type="Texture2D" uid="uid://ctvs1wnlrnxkw" path="res://Assets/Sprites/enemy_bunny.png" id="3_epg4t"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3yqyl"]
+atlas = ExtResource("2_iifgy")
+region = Rect2(0, 0, 151, 94)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wujgv"]
+atlas = ExtResource("2_iifgy")
+region = Rect2(453, 0, 151, 94)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_afpow"]
+atlas = ExtResource("3_epg4t")
+region = Rect2(0, 0, 139, 174)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_287tu"]
+atlas = ExtResource("3_epg4t")
+region = Rect2(141, 0, 139, 174)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0830c"]
+atlas = ExtResource("3_epg4t")
+region = Rect2(282, 0, 139, 174)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_n0g06"]
+animations = [{
+"frames": [{
+"duration": 2.0,
+"texture": SubResource("AtlasTexture_3yqyl")
+}, {
+"duration": 2.1,
+"texture": SubResource("AtlasTexture_wujgv")
+}],
+"loop": true,
+"name": &"hurt",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_afpow")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_287tu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0830c")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 3.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ar8e5"]
+size = Vector2(94, 70)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_afpow"]
+size = Vector2(93, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_287tu"]
+size = Vector2(136, 54)
+
+[node name="Enemy" type="CharacterBody2D"]
+script = ExtResource("1_qi2p4")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(-8.65288, -10.4863)
+scale = Vector2(0.88282, 0.729728)
+sprite_frames = SubResource("SpriteFrames_n0g06")
+animation = &"idle"
+autoplay = "idle"
+frame_progress = 0.237269
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(12, 14)
+scale = Vector2(0.8, 1)
+shape = SubResource("RectangleShape2D_ar8e5")
+
+[node name="StompZone" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StompZone"]
+position = Vector2(13, -47)
+shape = SubResource("RectangleShape2D_afpow")
+
+[node name="HurtZone" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HurtZone"]
+position = Vector2(6, 17)
+shape = SubResource("RectangleShape2D_287tu")
+
+[connection signal="body_entered" from="StompZone" to="." method="_on_stomp_zone_body_entered"]
+[connection signal="body_entered" from="HurtZone" to="." method="_on_hurt_zone_body_entered"]

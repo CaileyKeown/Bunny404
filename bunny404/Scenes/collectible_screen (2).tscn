@@ -1,0 +1,20 @@
+[gd_scene load_steps=5 format=3 uid="uid://dq75nl070ec83"]
+
+[ext_resource type="Script" uid="uid://bxetr2kxm12as" path="res://Scenes/collectible_screen (2).gd" id="1_7xcif"]
+[ext_resource type="PackedScene" uid="uid://xij11k6k4jyd" path="res://Scenes/collectible_item.tscn" id="2_wdmvv"]
+[ext_resource type="Texture2D" uid="uid://csg88b6texgdp" path="res://Assets/Sprites/specialblock.png" id="3_1ppac"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7tfku"]
+size = Vector2(138, 132)
+
+[node name="CollectibleScreen" type="StaticBody2D"]
+script = ExtResource("1_7xcif")
+collectible_scene = ExtResource("2_wdmvv")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("3_1ppac")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-4, 5)
+shape = SubResource("RectangleShape2D_7tfku")

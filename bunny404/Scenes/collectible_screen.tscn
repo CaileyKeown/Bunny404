@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://bsd1cw5ntpxuh"]
+
+[ext_resource type="Texture2D" uid="uid://csg88b6texgdp" path="res://Assets/Sprites/specialblock.png" id="1_fv0hp"]
+
+[node name="CollectibleScreen" type="Area2D"]
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_fv0hp")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
